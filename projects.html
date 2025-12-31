@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Projects | CS2 Kibaha</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>CS2_KIBAHA</h1>
+    <nav>
+        <button onclick="go('index.html')">Home</button>
+        <button onclick="openModal()">Add Project</button>
+    </nav>
+</header>
+
+<section class="section">
+    <h2>Student Projects</h2>
+
+    <div class="toolbar">
+        <input id="search" placeholder="Search projects..." oninput="render()">
+        <button class="primary-btn" onclick="openModal()">New</button>
+    </div>
+
+    <div class="grid" id="projectGrid"></div>
+</section>
+
+
+<div class="modal" id="modal">
+    <div class="modal-box">
+        <h3>Add New Project</h3>
+        <input id="title" placeholder="Project title">
+        <textarea id="desc" placeholder="Project description"></textarea>
+        <button class="primary-btn" onclick="saveProject()">Save Project</button>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+   <head>
+      <meta charset="UTF-8">
+        <style>
+            body{
+            background-image:url("background.jpeg");
+            background-size:100%;
+             }
+            
+            
+            .tst{
+            flex:1;
+            justify-items:center;
+            align-items:center;
+            top:50%;
+            left:50%;
+            transform:translate(80%,50%);
+            background-size:cover;
+            background-color:rgba(255,255,255,0.5);
+            border-radius:20px;
+            width:500px;
+            height:350px;
+                
+                }
+            input{
+            margin:20px;
+            height:50px;
+            width:300px;
+            border-radius:20px;
+            text-align:center;
+            color:black;
+            font-size:15px;
+            font-family:Segoe UI;
+                }
+            button{
+            height:30px;
+            width:100px;
+            border-radius:20px;
+            margin-left:300px;
+            background-color:blue;
+            }
+            #name{
+            margin-left:40px;
+            }
+            button:hover{
+            box-shadow:2px 2px 2px 2px gold;
+            }
+            .Box{
+                display:none;
+                height:130px;
+                width:300px;
+                border-radius:30px;
+                flex:1;
+                justify-items:center;
+                align-items:center;
+                position:absolute;
+                top:50%;
+                left:50%;
+                transform:translate(-50%,-50%);
+                background-size:cover;
+                background-color:rgba(104, 9, 167, 0.315);
+                text-align:center;
+                
+
+
+
+            }
+            p{
+                font-size:15px;
+                font-family:Segoe UI;
+            
+            }
+            #button{
+                transform:translate(-190%,0%)
+            }
+            #header{
+                font-size:40px;
+                font-family:Segoe UI;
+            }
+            label{
+                font-size:20px;
+                font-family:Segoe UI;
+            }
+            #button1{
+                transform:translate(0%,0%)
+            }
+        
+        </style>
+    </head>
+    <body>
+        <div class="tst">
+            <form  method="POST">
+	  	        <h1 id="header">Welcome to our website</h1>
+                <label for="name">Name:</label>
+	  		    <input type="text" id="name"  required placeholder="Enter your name"><br>
+	  		    <label for="passcode">Passcode:</label>
+	  		    <input type="number" id="passcode"  required placeholder="Enter your passcode"><br>
+                <button type="button" id="button1" onclick="auth()" >Next</button>
+            </form>	   
+        </div>
+        <div class="Box" id="Box">
+            <p id="p"><strong> A message</strong></p>
+            <button type="button" id="button" onclick="clean()">OK</button>
+        </div>
+        <script>
+            
+            function warn(message){
+                let box=document.getElementById("Box")
+                let p=document.getElementById("p")
+                p.innerHTML=""+message
+                box.style.display="block"
+
+            }
+            function auth(){
+                let name=document.getElementById("name").value
+                let passcode=document.getElementById("passcode").value
+                if(name==""||passcode==""){
+                    warn("Enter required credentials!")
+                }
+                else{
+                    let list=["Shamsi","Hussein","Shaban","Kelvin","Alphaxard","Kitaraju","Jerald","Allen","Rwechungura","Navon","Jensen","Paulsen"];
+                    if(list.includes(name) && passcode==2025){
+                           window.location.href="index.html"
+                        }
+                        else{
+                            warn("Invalid")
+                        }
+                    }
+                     
+                }
+                
+                
+            
+            function clean(){
+                let box=document.getElementById("Box")
+                box.style.display="none"
+            }
+            function loaad(){
+                let text=document.getElementById("header")
+                text.innerHTML="Login"
+            }
+            setTimeout(loaad,4500)
+           
+           
+            
+            
+
+            
+            
+        </script>
+    </body>
+</html>
+
